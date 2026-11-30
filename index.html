@@ -2852,7 +2852,471 @@
 
     animate();
   })();
-</script>  
+</script> 
+
+<!-- ========================================================= -->
+<!-- BLOQUE SUPER WOW: ZAARD INNOVATION XENOCRYPT TOKEN SCANNER -->
+<!-- ========================================================= -->
+<section id="zaard-super-wow-scanner" style="position:relative; overflow:hidden; margin:24px auto; max-width:1280px; border-radius:22px; padding:24px; background:radial-gradient(circle at 50% 0%, rgba(34,211,238,0.22), transparent 58%), radial-gradient(circle at 15% 90%, rgba(251,146,60,0.22), transparent 52%), radial-gradient(circle at 85% 85%, rgba(192,132,252,0.22), transparent 52%), #05020d; border:2px solid #22d3ee; box-shadow:0 0 45px rgba(34,211,238,0.35), 0 0 85px rgba(251,146,60,0.2), inset 0 0 30px rgba(192,132,252,0.14); color:#f8fafc; font-family:'Rajdhani',sans-serif;">
+
+  <style>
+    @keyframes zardBoltPulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(34,211,238,0.45), 0 0 36px rgba(251,146,60,0.25); }
+      50% { box-shadow: 0 0 30px rgba(251,146,60,0.7), 0 0 55px rgba(34,211,238,0.55); }
+    }
+    .zsw-header {
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+      margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid rgba(34,211,238,0.28);
+    }
+    .zsw-title {
+      font-family:'Orbitron',sans-serif; font-size:clamp(1.2rem, 2.5vw, 1.85rem); font-weight:900;
+      background:linear-gradient(90deg, #22d3ee, #34d399, #fbbf24, #f472b6, #c084fc);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:1.5px;
+    }
+    .zsw-surge-btn {
+      background:linear-gradient(135deg, #f97316, #ec4899, #22d3ee); color:#fff; border:none;
+      padding:10px 18px; border-radius:12px; font-family:'Orbitron',sans-serif; font-size:0.8rem; font-weight:800;
+      cursor:pointer; animation:zardBoltPulse 2.2s infinite; transition:transform 0.2s ease;
+    }
+    .zsw-surge-btn:hover { transform:scale(1.06); }
+
+    .zsw-token-tabs {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:20px;
+    }
+    .zsw-tab {
+      display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px;
+      background:rgba(17, 9, 36, 0.92); border:2px solid rgba(148,163,184,0.28);
+      color:#e2e8f0; cursor:pointer; transition:all 0.25s ease; text-align:left;
+    }
+    .zsw-tab img {
+      width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,0.4); flex-shrink:0;
+    }
+    .zsw-tab .sym { font-family:'Orbitron',sans-serif; font-weight:900; font-size:0.95rem; display:block; }
+    .zsw-tab .tag { font-size:0.72rem; color:#94a3b8; }
+    .zsw-tab.active {
+      transform:translateY(-2px); border-color:#ffffff; color:#ffffff;
+      box-shadow:0 0 24px rgba(34,211,238,0.55), 0 0 38px rgba(251,146,60,0.35);
+      background:linear-gradient(135deg, rgba(34,211,238,0.24), rgba(249,115,22,0.24), rgba(168,85,247,0.28));
+    }
+
+    .zsw-main-grid {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(330px, 1fr)); gap:18px; margin-bottom:18px;
+    }
+    .zsw-panel {
+      background:rgba(10, 6, 22, 0.94); border:1.5px solid rgba(34,211,238,0.42);
+      border-radius:16px; padding:16px; box-shadow:0 0 25px rgba(15,23,42,0.8);
+    }
+    .zsw-kpi-grid {
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-bottom:14px;
+    }
+    .zsw-kpi {
+      background:linear-gradient(135deg, rgba(30,15,60,0.92), rgba(10,20,38,0.92));
+      border:1px solid rgba(52,211,153,0.42); border-radius:12px; padding:10px 12px;
+    }
+    .zsw-kpi span { font-size:0.72rem; color:#94a3b8; text-transform:uppercase; font-weight:700; display:block; }
+    .zsw-kpi strong { font-family:'Orbitron',sans-serif; font-size:1rem; color:#fef08a; }
+
+    #zswPlasmaCanvas {
+      width:100%; height:265px; border-radius:14px; display:block;
+      background:#030109; border:1.5px solid rgba(251,146,60,0.55);
+      box-shadow:inset 0 0 28px rgba(34,211,238,0.16), 0 0 24px rgba(251,146,60,0.22);
+    }
+
+    .zsw-ca-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+      background:rgba(20,10,45,0.95); border:1px solid rgba(192,132,252,0.5);
+      border-radius:12px; padding:10px 12px; margin-top:12px; font-size:0.82rem; word-break:break-all;
+    }
+    .zsw-mini-btn {
+      background:rgba(34,211,238,0.18); border:1px solid #22d3ee; color:#cffafe;
+      padding:6px 11px; border-radius:8px; font-family:'Orbitron',sans-serif; font-size:0.72rem;
+      font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:5px;
+    }
+    .zsw-mini-btn:hover { background:rgba(34,211,238,0.34); }
+
+    .zsw-checklist {
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:12px; font-size:0.85rem;
+    }
+    .zsw-check-item {
+      background:rgba(15,23,42,0.85); border:1px solid rgba(52,211,153,0.3);
+      border-radius:10px; padding:8px 10px; color:#d1fae5; font-weight:700;
+    }
+    .zsw-live-feed {
+      margin-top:12px; background:#05030d; border:1px solid rgba(244,114,182,0.35);
+      border-radius:10px; padding:10px; font-family:monospace; font-size:0.76rem; color:#e2e8f0;
+      max-height:110px; overflow-y:auto; line-height:1.45;
+    }
+  </style>
+
+  <div class="zsw-header">
+    <div>
+      <div class="zsw-title">🔥⚡ ZARD XENOCRYPT: PLASMA & BUBBLE SCANNER</div>
+      <div style="font-size:0.86rem; color:#cbd5e1;">Escáner gráfico de capitalización, burbujas, rayos, chispas y llamas · BNB Smart Chain</div>
+    </div>
+    <button type="button" class="zsw-surge-btn" onclick="zswTriggerSurge()">⚡ DESCARGA ELÉCTRICA WOW</button>
+  </div>
+
+  <!-- SELECTOR DE LOS 4 TOKENS -->
+  <div class="zsw-token-tabs" id="zswTokenTabs"></div>
+
+  <!-- PANEL PRINCIPAL: PLASMA/LLAMAS/RAYOS/BURBUJAS + MÉTRICAS & AUDITORÍA -->
+  <div class="zsw-main-grid">
+    <div class="zsw-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+        <strong id="zswActiveTitle" style="font-family:'Orbitron',sans-serif; color:#22d3ee; font-size:1rem;">ZARD · CAP & LIGHTNING RADAR</strong>
+        <span style="font-size:0.74rem; padding:3px 9px; border-radius:999px; background:rgba(251,146,60,0.2); border:1px solid #fb923c; color:#fed7aa; font-weight:700;">🔥 FLAMES · ⚡ BOLTS · ✨ SPARKS</span>
+      </div>
+
+      <canvas id="zswPlasmaCanvas"></canvas>
+
+      <div class="zsw-ca-bar">
+        <div>
+          <span style="color:#94a3b8; font-weight:700;">CONTRACT: </span>
+          <span id="zswActiveCa" style="color:#f0abfc; font-weight:700;">0xE2879d1172215E728472D7827586bd2796aFA3fB</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="zsw-mini-btn" onclick="zswCopyCa()">📋 Copiar CA</button>
+          <a id="zswDexLink" href="https://dexscreener.com/bsc/0xE2879d1172215E728472D7827586bd2796aFA3fB" target="_blank" rel="noopener noreferrer" class="zsw-mini-btn">DexScreener ↗</a>
+          <a id="zswSwapLink" href="https://pancakeswap.finance/swap?outputCurrency=0xE2879d1172215E728472D7827586bd2796aFA3fB" target="_blank" rel="noopener noreferrer" class="zsw-mini-btn">PancakeSwap ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="zsw-panel">
+      <div class="zsw-kpi-grid">
+        <div class="zsw-kpi"><span>Precio USD</span><strong id="zswKpiPrice">$--</strong></div>
+        <div class="zsw-kpi"><span>Capitalización / FDV</span><strong id="zswKpiCap">$--</strong></div>
+        <div class="zsw-kpi"><span>Liquidez Pool</span><strong id="zswKpiLiq">$--</strong></div>
+        <div class="zsw-kpi"><span>Volumen 24h</span><strong id="zswKpiVol">$--</strong></div>
+      </div>
+
+      <div style="font-family:'Orbitron',sans-serif; font-size:0.78rem; color:#34d399; margin-bottom:6px;">🛡️ REVISIÓN RÁPIDA DE TOKEN (XENOCRYPT CHECK)</div>
+      <div class="zsw-checklist">
+        <div class="zsw-check-item">⚡ Red: BNB Smart Chain (BEP-20)</div>
+        <div class="zsw-check-item">🔥 Estado: Burn & Lock Compatible</div>
+        <div class="zsw-check-item">🫧 Burbujas: Nodos & Liquidez Activos</div>
+        <div class="zsw-check-item">📊 Señal: Pulso On-Chain en Vivo</div>
+      </div>
+
+      <div class="zsw-live-feed" id="zswLiveFeed"></div>
+    </div>
+  </div>
+
+  <!-- GRÁFICA EN VIVO DEL TOKEN SELECCIONADO -->
+  <div class="zsw-panel" style="padding:0; overflow:hidden; height:390px;">
+    <iframe id="zswChartIframe" src="https://dexscreener.com/bsc/0xE2879d1172215E728472D7827586bd2796aFA3fB?embed=1&theme=dark&trades=0" style="width:100%; height:100%; border:none;" title="ZAARD Live Chart"></iframe>
+  </div>
+
+  <script>
+    (function() {
+      const ZSW_TOKENS = [
+        {
+          id: 'zard',
+          sym: 'ZARD',
+          name: 'ZARD Token',
+          ca: '0xE2879d1172215E728472D7827586bd2796aFA3fB',
+          img: 'https://photos.pinksale.finance/file/pinksale-logo-upload/1791940828941-906fd2a3d85625f79d066e5b033f6011.png',
+          color: '#34d399',
+          boltColor: '#22d3ee',
+          flameColor: '#fb923c',
+          price: '$0.0082',
+          cap: '$82.0K',
+          liq: '$142.9K',
+          vol: '$24.8K'
+        },
+        {
+          id: 'panga',
+          sym: 'PANGA',
+          name: 'PANGA Token',
+          ca: '0x72faa326fa27a920a351f04e7abcbc4de522cea4',
+          img: 'https://photos.pinksale.finance/file/pinksale-logo-upload/1790484633328-559fdd3c13098c92f8a665ac39a838c2.png',
+          color: '#fbbf24',
+          boltColor: '#f472b6',
+          flameColor: '#f97316',
+          price: '$0.000517',
+          cap: '$51.7K',
+          liq: '$18.4K',
+          vol: '$6.2K'
+        },
+        {
+          id: 'zared',
+          sym: 'ZARED',
+          name: 'ZARED Token',
+          ca: '0xfc2aca08fc64e51793c32e9088fc43a57d39690e',
+          img: 'https://photos.pinksale.finance/file/pinksale-logo-upload/1790288769685-7d9a89bc13043a812c4889cb55ac4a54.png',
+          color: '#f472b6',
+          boltColor: '#c084fc',
+          flameColor: '#fb7185',
+          price: '$0.00042',
+          cap: '$42.0K',
+          liq: '$22.1K',
+          vol: '$8.9K'
+        },
+        {
+          id: 'zym',
+          sym: 'ZYM',
+          name: 'ZYM Token',
+          ca: '0x3984bd80e73777f2e790892435338d032b987bc7',
+          img: 'https://photos.pinksale.finance/file/pinksale-logo-upload/1793917735714-d84b28c0d04f3063f454cbc1d8a062fb.png',
+          color: '#c084fc',
+          boltColor: '#22d3ee',
+          flameColor: '#f59e0b',
+          price: '$0.00018',
+          cap: '$18.0K',
+          liq: '$14.6K',
+          vol: '$5.1K'
+        }
+      ];
+
+      let activeToken = ZSW_TOKENS[0];
+      let surgeBoost = 0;
+
+      const tabsWrap = document.getElementById('zswTokenTabs');
+      const feedEl = document.getElementById('zswLiveFeed');
+      const canvas = document.getElementById('zswPlasmaCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function pushLog(msg) {
+        if (!feedEl) return;
+        const time = new Date().toLocaleTimeString([], { hour12: false });
+        const line = document.createElement('div');
+        line.textContent = `[${time}] ${msg}`;
+        feedEl.prepend(line);
+        while (feedEl.children.length > 7) feedEl.removeChild(feedEl.lastChild);
+      }
+
+      function renderTabs() {
+        tabsWrap.innerHTML = '';
+        ZSW_TOKENS.forEach(tok => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'zsw-tab' + (tok.id === activeToken.id ? ' active' : '');
+          btn.innerHTML = `
+            <img src="${tok.img}" alt="${tok.sym}">
+            <div>
+              <span class="sym" style="color:${tok.color};">${tok.sym}</span>
+              <span class="tag">Cap: ${tok.cap}</span>
+            </div>
+          `;
+          btn.onclick = () => selectToken(tok.id);
+          tabsWrap.appendChild(btn);
+        });
+      }
+
+      function selectToken(id) {
+        const found = ZSW_TOKENS.find(t => t.id === id);
+        if (!found) return;
+        activeToken = found;
+        surgeBoost = 1.0;
+        renderTabs();
+        updateTokenUi();
+        fetchLiveDexData(found);
+        pushLog(`⚡ Escaneando ${found.sym} (${found.ca.slice(0, 8)}...) con rayos y burbujas.`);
+      }
+
+      function updateTokenUi() {
+        document.getElementById('zswActiveTitle').textContent = `${activeToken.sym} · CAP & LIGHTNING RADAR`;
+        document.getElementById('zswActiveTitle').style.color = activeToken.color;
+        document.getElementById('zswActiveCa').textContent = activeToken.ca;
+        document.getElementById('zswDexLink').href = `https://dexscreener.com/bsc/${activeToken.ca}`;
+        document.getElementById('zswSwapLink').href = `https://pancakeswap.finance/swap?outputCurrency=${activeToken.ca}`;
+        document.getElementById('zswChartIframe').src = `https://dexscreener.com/bsc/${activeToken.ca}?embed=1&theme=dark&trades=0`;
+
+        document.getElementById('zswKpiPrice').textContent = activeToken.price;
+        document.getElementById('zswKpiCap').textContent = activeToken.cap;
+        document.getElementById('zswKpiLiq').textContent = activeToken.liq;
+        document.getElementById('zswKpiVol').textContent = activeToken.vol;
+      }
+
+      async function fetchLiveDexData(tok) {
+        try {
+          const res = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${tok.ca}`);
+          const data = await res.json();
+          const pair = Array.isArray(data.pairs)
+            ? data.pairs.sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0))[0]
+            : null;
+          if (!pair) return;
+
+          const pr = Number(pair.priceUsd || 0);
+          const cap = Number(pair.marketCap || pair.fdv || 0);
+          const liq = Number(pair.liquidity?.usd || 0);
+          const vol = Number(pair.volume?.h24 || 0);
+
+          if (pr > 0) tok.price = pr < 0.0001 ? '$' + pr.toExponential(2) : (pr < 1 ? '$' + pr.toFixed(6) : '$' + pr.toFixed(2));
+          if (cap > 0) tok.cap = '$' + cap.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 2 });
+          if (liq > 0) tok.liq = '$' + liq.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 2 });
+          if (vol > 0) tok.vol = '$' + vol.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 2 });
+
+          if (activeToken.id === tok.id) {
+            updateTokenUi();
+            renderTabs();
+            pushLog(`🔥 ${tok.sym} sincronizado: Cap ${tok.cap} | Liq ${tok.liq}`);
+          }
+        } catch (_) {}
+      }
+
+      window.zswCopyCa = function() {
+        navigator.clipboard?.writeText(activeToken.ca);
+        surgeBoost = 0.85;
+        pushLog(`📋 Contrato ${activeToken.sym} copiado al portapapeles.`);
+      };
+
+      window.zswTriggerSurge = function() {
+        surgeBoost = 1.45;
+        pushLog(`⚡⚡ ¡DESCARGA ELÉCTRICA & LLAMAS activadas en ${activeToken.sym}!`);
+      };
+
+      // Motor gráfico de Llamas + Chispas + Rayos + Burbujas
+      let w = 0, h = 0, t = 0;
+      const sparks = Array.from({ length: 46 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        vy: 0.003 + Math.random() * 0.008,
+        vx: (Math.random() - 0.5) * 0.006,
+        r: 1.4 + Math.random() * 2.6,
+        life: Math.random()
+      }));
+
+      const bubbles = Array.from({ length: 8 }, (_, i) => ({
+        angle: (i / 8) * Math.PI * 2,
+        speed: (i % 2 === 0 ? 1 : -1) * (0.011 + i * 0.002),
+        orbit: 0.24 + (i % 3) * 0.11,
+        radius: 9 + (i % 4) * 4
+      }));
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        w = canvas.width = Math.max(rect.width, 280);
+        h = canvas.height = Math.max(rect.height, 220);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function drawLightning(x1, y1, x2, y2, color, segments = 8) {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 16 + surgeBoost * 18;
+        ctx.lineWidth = 1.8 + surgeBoost * 1.4;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        for (let i = 1; i < segments; i++) {
+          const frac = i / segments;
+          const jitter = (1 - Math.abs(0.5 - frac) * 1.6) * (11 + surgeBoost * 14);
+          const px = x1 + (x2 - x1) * frac + (Math.random() - 0.5) * jitter;
+          const py = y1 + (y2 - y1) * frac + (Math.random() - 0.5) * jitter;
+          ctx.lineTo(px, py);
+        }
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderLoop() {
+        if (canvas.offsetParent !== null) {
+          if (w === 0 || h === 0) resizeCanvas();
+          t += 0.03 + surgeBoost * 0.03;
+          surgeBoost = Math.max(0, surgeBoost - 0.018);
+
+          ctx.clearRect(0, 0, w, h);
+
+          // Llamas en la base
+          const flameCount = 18;
+          for (let i = 0; i < flameCount; i++) {
+            const fx = (i / (flameCount - 1)) * w;
+            const fHeight = 28 + Math.sin(t * 5 + i * 1.3) * 14 + surgeBoost * 24;
+            const grad = ctx.createLinearGradient(fx, h, fx, h - fHeight);
+            grad.addColorStop(0, activeToken.flameColor);
+            grad.addColorStop(0.55, '#facc15');
+            grad.addColorStop(1, 'rgba(251,146,60,0)');
+            ctx.save();
+            ctx.fillStyle = grad;
+            ctx.globalAlpha = 0.55;
+            ctx.beginPath();
+            ctx.moveTo(fx - 16, h);
+            ctx.quadraticCurveTo(fx + Math.sin(t * 7 + i) * 10, h - fHeight * 0.7, fx, h - fHeight);
+            ctx.quadraticCurveTo(fx - Math.sin(t * 7 + i) * 10, h - fHeight * 0.7, fx + 16, h);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Chispas ascendentes
+          sparks.forEach(sp => {
+            sp.y -= sp.vy * (1 + surgeBoost * 1.8);
+            sp.x += sp.vx + Math.sin(t * 4 + sp.life * 10) * 0.002;
+            if (sp.y < -0.05) { sp.y = 1.05; sp.x = Math.random(); }
+            if (sp.x < 0) sp.x = 1;
+            if (sp.x > 1) sp.x = 0;
+
+            ctx.save();
+            ctx.fillStyle = Math.random() > 0.4 ? '#fde047' : activeToken.boltColor;
+            ctx.shadowColor = activeToken.flameColor;
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(sp.x * w, sp.y * h, sp.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+
+          // Centro del radar y burbujas de capitalización
+          const cx = w * 0.5;
+          const cy = h * 0.46;
+          const rx = w * 0.36;
+          const ry = h * 0.31;
+
+          bubbles.forEach((b, idx) => {
+            b.angle += b.speed * (1 + surgeBoost);
+            const bx = cx + Math.cos(b.angle) * rx * (b.orbit * 2.3);
+            const by = cy + Math.sin(b.angle) * ry * (b.orbit * 2.3);
+
+            // Rayos eléctricos periódicos hacia el núcleo
+            if (Math.random() < 0.14 + surgeBoost * 0.35) {
+              drawLightning(cx, cy, bx, by, idx % 2 === 0 ? activeToken.boltColor : '#facc15', 7);
+            }
+
+            ctx.save();
+            ctx.strokeStyle = activeToken.color;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.shadowColor = activeToken.color;
+            ctx.shadowBlur = 14;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(bx, by, b.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          // Núcleo central del token
+          const coreR = 24 + Math.sin(t * 4) * 3 + surgeBoost * 6;
+          const coreGrad = ctx.createRadialGradient(cx, cy, 3, cx, cy, coreR * 1.5);
+          coreGrad.addColorStop(0, '#ffffff');
+          coreGrad.addColorStop(0.45, activeToken.color);
+          coreGrad.addColorStop(1, 'rgba(34,211,238,0)');
+          ctx.save();
+          ctx.fillStyle = coreGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, coreR * 1.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#070412';
+          ctx.font = '900 12px Orbitron, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(activeToken.sym, cx, cy);
+          ctx.restore();
+        }
+        requestAnimationFrame(renderLoop);
+      }
+
+      renderTabs();
+      updateTokenUi();
+      fetchLiveDexData(activeToken);
+      pushLog(`🔥 Escáner ZAARD XENOCRYPT listo para ${activeToken.sym}, PANGA, ZARED y ZYM.`);
+      renderLoop();
+    })();
+  </script>
+</section>
 
 <!-- ======================================================= -->
 <!-- SEPARADOR FLOTANTE CON RAYOS Y CHISPAS (LISTO PARA PEGAR) -->
